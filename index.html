@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baby Shower</title>
+
+<style>
+body{
+  margin:0;
+  background:black;
+}
+
+/* IMAGEN EXACTA */
+#main{
+  width:100%;
+  height:100vh;
+  background:url('fondo.jpg') no-repeat center;
+  background-size:contain;
+  position:relative;
+}
+
+/* INTRO */
+#intro{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+  padding:20px;
+}
+
+.box{
+  background:rgba(255,182,193,0.9);
+  padding:25px;
+  border-radius:20px;
+}
+
+button{
+  padding:15px 25px;
+  border:none;
+  border-radius:30px;
+  background:#ff6f9c;
+  color:white;
+  font-size:18px;
+  margin-top:15px;
+}
+
+/* BOTONES INVISIBLES */
+.btn{
+  position:absolute;
+  width:30%;
+  height:8%;
+  bottom:8%;
+}
+
+/* POSICIONES (AJUSTADAS) */
+#map{ left:5%; }
+#confirm{ left:35%; }
+#raffle{ left:65%; }
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<!-- BIENVENIDA -->
+<div id="intro">
+  <div class="box">
+    <h2>💖 ¡Bienvenido! 💖</h2>
+    <p>
+      Con mucho amor queremos invitarte a este hermoso momento.<br><br>
+      Tu presencia hará este día aún más especial,<br>
+      ven a compartir con nosotros el doble de amor 💕
+    </p>
+    <button onclick="start()">Abrir Invitación</button>
+  </div>
+</div>
+
+<!-- INVITACIÓN -->
+<div id="main">
+
+  <div id="map" class="btn" onclick="map()"></div>
+  <div id="confirm" class="btn" onclick="confirm()"></div>
+  <div id="raffle" class="btn" onclick="raffle()"></div>
+
+</div>
+
+<script>
+
+// LINKS
+const gifts = [
+"https://www.amazon.com/dp/B07BJGW9P3",
+"https://www.amazon.com/dp/B0GBZVYM3N",
+"https://www.amazon.com/dp/B09Y69HJKJ"
+];
+
+let used = JSON.parse(localStorage.getItem("gifts")) || [];
+
+function start(){
+  document.getElementById("intro").style.display="none";
+  document.getElementById("music").play().catch(()=>{});
+}
+
+function map(){
+  window.open("https://maps.google.com/?q=1621+Bridge+Rd+SE");
+}
+
+function confirm(){
+  window.open("https://wa.me/17272837263?text=Confirmo%20mi%20asistencia");
+}
+
+function raffle(){
+  let available = gifts.filter(g => !used.includes(g));
+
+  if(available.length === 0){
+    alert("Ya no hay regalos disponibles");
+    return;
+  }
+
+  let selected = available[Math.floor(Math.random()*available.length)];
+  used.push(selected);
+
+  localStorage.setItem("gifts", JSON.stringify(used));
+
+  alert("🎁 ¡Te tocó un regalo!");
+  window.open(selected);
+}
+
+</script>
+
+</body>
+</html>
